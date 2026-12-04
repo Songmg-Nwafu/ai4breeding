@@ -1,0 +1,29 @@
+id: Zm-M6A-001
+title: Maize drought-responsive methylome and transcriptome
+species:
+- Zea mays
+assays:
+- m6A-seq
+- RNA-seq
+cultivar: B73; Han21
+tissue: Seedling leaves
+design: Well-watered and drought stress; three biological replicates per condition
+origin: Original
+description: Paired methylome and expression profiling for drought response and genome-duplication analyses.
+accessions:
+- repository: NCBI SRA
+  accession: SRP153627
+  url: https://www.ncbi.nlm.nih.gov/sra/?term=SRP153627
+  note: ''
+- repository: NCBI SRA
+  accession: SRP125635
+  url: https://www.ncbi.nlm.nih.gov/sra/?term=SRP125635
+  note: ''
+verification: Reported in publication; assay-to-accession mapping pending
+additional_url: ''
+status: public
+visible: true
+platform: ''
+file_formats: []
+sample_count: null
+run_count: null

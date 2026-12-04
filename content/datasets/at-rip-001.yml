@@ -1,0 +1,20 @@
+id: At-RIP-001
+title: ECT1 RNA targets
+species:
+- Arabidopsis thaliana
+assays:
+- RIP-seq
+cultivar: ECT1-3xFLAG (ECT1OE-8)
+tissue: Not yet curated
+design: ECT1 RNA immunoprecipitation
+origin: Original
+description: Identifies ECT1-associated RNAs in a study of seed germination. Gene locus IDs are not sequencing accessions.
+accessions: []
+verification: Accession pending
+additional_url: ''
+status: pending
+visible: true
+platform: ''
+file_formats: []
+sample_count: null
+run_count: null

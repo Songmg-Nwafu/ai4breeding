@@ -1,0 +1,25 @@
+id: Lb-M6A-001
+title: Wolfberry male fertility methylome and transcriptome
+species:
+- Lycium barbarum
+assays:
+- m6A-seq
+- RNA-seq
+cultivar: LB1 (Ningqi No.1); LB5 (Ningqi No.5)
+tissue: Anthers
+design: RNA-seq at tetrad, single-nucleus pollen and mature pollen stages; m6A-seq at single-nucleus pollen stage
+origin: Original
+description: Profiles RNA expression and methylation in fertile and male-sterile lines.
+accessions:
+- repository: CNCB BioProject
+  accession: PRJCA015572
+  url: https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA015572
+  note: ''
+verification: Reported in publication; CRA and run IDs pending
+additional_url: https://github.com/cma2015/Wolfberry_m6A
+status: public
+visible: true
+platform: ''
+file_formats: []
+sample_count: null
+run_count: null

@@ -1,0 +1,34 @@
+id: PUB-003
+title: Hybrid sequencing reveals insight into heat sensing and signaling of bread
+  wheat
+year: 2019
+journal: The Plant Journal
+doi: 10.1111/tpj.14299
+authors: Xiaoming Wang; Siyuan Chen; Xue Shi; Danni Liu; Peng Zhao; Yunze Lu; Yanbing
+  Cheng; Zhenshan Liu; Xiaojun Nie; Weining Song; Qixin Sun; Shengbao Xu; Chuang Ma
+member_ids: []
+species:
+- Triticum aestivum
+tags: []
+status: published
+visible: true
+featured: false
+dataset_links:
+- dataset_id: Ta-HYB-001
+  relationship: Original
+  sample_subset: ''
+  notes: ''
+code_url: ''
+summary: ''
+volume: '98'
+issue: '6'
+pages: 1015–1032
+abstract: To characterize early heat responses in bread wheat, this study combines
+  full-length single-molecule sequencing with short-read RNA sequencing of flag leaves
+  and developing grain at six time points, from the onset of heat treatment to four
+  hours. Transcriptomic analysis reveals that many heat-responsive genes change rapidly,
+  often within the first 30 minutes, and implicates both heat shock factor-associated
+  and other signaling mechanisms. The resulting transcriptome resource also improves
+  understanding of transcript diversity and polyploid genome regulation.
+abstract_kind: summary
+abstract_source: https://pubmed.ncbi.nlm.nih.gov/30891832/

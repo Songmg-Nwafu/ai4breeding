@@ -1,0 +1,24 @@
+id: At-SCRNA-EXT-001
+title: Arabidopsis single-cell RNA-seq benchmark
+species:
+- Arabidopsis thaliana
+assays:
+- scRNA-seq
+cultivar: Ws-2
+tissue: Not curated
+design: See original GEO study
+origin: Reused
+description: Public data used for preliminary single-cell graph-pangenome analysis.
+accessions:
+- repository: NCBI GEO
+  accession: GSE198394
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE198394
+  note: ''
+verification: Reported in publication
+additional_url: ''
+status: public
+visible: true
+platform: ''
+file_formats: []
+sample_count: null
+run_count: null

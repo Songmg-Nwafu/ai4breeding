@@ -1,0 +1,41 @@
+id: PUB-001
+title: Application of the Gini Correlation Coefficient to Infer Regulatory Relationships
+  in Transcriptome Analysis
+year: 2012
+journal: Plant Physiology
+doi: 10.1104/pp.112.201962
+authors: Chuang Ma; Xiangfeng Wang
+member_ids: []
+species:
+- Arabidopsis thaliana
+- Zea mays
+tags: []
+status: published
+visible: true
+featured: false
+dataset_links:
+- dataset_id: At-RNA-EXT-001
+  relationship: Reused
+  sample_subset: ''
+  notes: ''
+- dataset_id: Zm-RNA-EXT-002
+  relationship: Reused
+  sample_subset: ''
+  notes: ''
+- dataset_id: At-ARRAY-EXT-001
+  relationship: Reused
+  sample_subset: ''
+  notes: ''
+code_url: ''
+summary: ''
+volume: '160'
+issue: '1'
+pages: 192–203
+abstract: This work assesses correlation measures for recovering gene regulatory relationships
+  from expression profiles. Using published Arabidopsis and maize microarray and sequencing
+  datasets, the authors compare Gini correlation with four alternative measures and
+  demonstrate its utility for identifying coexpression relationships. The study also
+  introduces the R package rsgcc, which supports correlation-based clustering and
+  expression heatmap visualization.
+abstract_kind: summary
+abstract_source: https://pubmed.ncbi.nlm.nih.gov/22797655/

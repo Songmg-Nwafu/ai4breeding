@@ -1,0 +1,29 @@
+id: At-RNA-001
+title: Sha drought-stress transcriptome
+species:
+- Arabidopsis thaliana
+assays:
+- RNA-seq
+cultivar: Sha
+tissue: Seedlings
+design: Well-watered vs water withheld; two biological replicates per condition
+origin: Original
+description: Four paired-end runs generated for graph-pangenome RNA-seq analysis.
+accessions:
+- repository: CNCB GSA
+  accession: CRA039210
+  url: https://ngdc.cncb.ac.cn/gsa/browse/CRA039210
+  note: ''
+- repository: CNCB BioProject
+  accession: PRJCA058957
+  url: https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA058957
+  note: Parent BioProject
+verification: Archive record checked
+additional_url: ''
+status: public
+visible: true
+platform: Illumina HiSeq X Ten
+file_formats:
+- FASTQ
+sample_count: 4
+run_count: 4

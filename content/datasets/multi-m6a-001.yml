@@ -1,0 +1,25 @@
+id: Multi-M6A-001
+title: Comparative plant m6A methylomes
+species:
+- Multiple species
+assays:
+- m6A-seq
+cultivar: See publication supplement
+tissue: See publication supplement
+design: Cross-species comparison
+origin: Original
+description: The study analyzes 13 species and reports newly sequenced libraries from 12; CRA membership must be
+  checked against the run manifest.
+accessions:
+- repository: CNCB GSA
+  accession: CRA004114
+  url: https://ngdc.cncb.ac.cn/gsa/browse/CRA004114
+  note: ''
+verification: Reported in publication; run-level species mapping pending
+additional_url: ''
+status: public
+visible: true
+platform: ''
+file_formats: []
+sample_count: null
+run_count: null

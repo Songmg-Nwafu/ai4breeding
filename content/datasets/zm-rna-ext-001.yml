@@ -1,0 +1,24 @@
+id: Zm-RNA-EXT-001
+title: Spatio-temporal maize drought transcriptome
+species:
+- Zea mays
+assays:
+- RNA-seq
+cultivar: B73
+tissue: Ear; tassel; leaf
+design: V12, V14, V18, R1; well-watered vs drought
+origin: Reused
+description: Public transcriptomes analyzed to study tissue- and stage-dependent drought responses.
+accessions:
+- repository: NCBI GEO
+  accession: GSE71723
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE71723
+  note: ''
+verification: Reported in publication
+additional_url: ''
+status: public
+visible: true
+platform: ''
+file_formats: []
+sample_count: null
+run_count: null

@@ -1,0 +1,20 @@
+id: At-ARRAY-EXT-001
+title: AtGenExpress developmental expression profiles
+species:
+- Arabidopsis thaliana
+assays:
+- Microarray
+cultivar: Not curated
+tissue: Developmental tissues
+design: 79 samples
+origin: Reused
+description: Expression-array dataset; not sequencing data.
+accessions: []
+verification: Original accession pending
+additional_url: ''
+status: pending
+visible: true
+platform: ''
+file_formats: []
+sample_count: null
+run_count: null

@@ -1,0 +1,23 @@
+id: Multi-RNA-EXT-001
+title: Public graph-pangenome benchmarking transcriptomes
+species:
+- Arabidopsis thaliana
+- Oryza sativa
+- Zea mays
+assays:
+- RNA-seq
+cultivar: Multiple accessions
+tissue: Multiple
+design: See PanGraphRNA supplementary tables
+origin: Reused
+description: Includes public Arabidopsis accession RNA-seq and additional rice and maize benchmarks; individual
+  archives not yet curated.
+accessions: []
+verification: Complete accession list pending
+additional_url: ''
+status: pending
+visible: true
+platform: ''
+file_formats: []
+sample_count: null
+run_count: null

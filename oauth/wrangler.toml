@@ -1,0 +1,6 @@
+name = "malab-cms-oauth"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+[vars]
+SITE_ORIGIN = "https://OWNER.github.io"
+REPO = "OWNER/REPOSITORY"

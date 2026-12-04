@@ -1,0 +1,32 @@
+id: PUB-006
+title: Changes in m6A RNA methylation are associated with male sterility in wolfberry
+year: 2023
+journal: BMC Plant Biology
+doi: 10.1186/s12870-023-04458-7
+authors: Jiawen Zhao; Chujun Zhang; Sifan Li; Mengmeng Yuan; Wenlan Mu; Jing Yang;
+  Yutong Ma; Cuiping Guan; Chuang Ma
+member_ids: []
+species:
+- Lycium barbarum
+tags: []
+status: published
+visible: true
+featured: false
+dataset_links:
+- dataset_id: Lb-M6A-001
+  relationship: Original
+  sample_subset: ''
+  notes: ''
+code_url: https://github.com/cma2015/Wolfberry_m6A
+summary: ''
+volume: '23'
+issue: ''
+pages: '456'
+abstract: RNA sequencing and m6A profiling of anthers from fertile and naturally male-sterile
+  wolfberry lines were combined to investigate the relationship between RNA methylation
+  and pollen development. Comparisons of the two lines identify methylation and expression
+  changes associated with reproductive development. This work establishes an initial
+  wolfberry m6A resource and links altered RNA modification patterns to male sterility,
+  providing candidate pathways for future functional investigation.
+abstract_kind: summary
+abstract_source: https://pubmed.ncbi.nlm.nih.gov/37770861/

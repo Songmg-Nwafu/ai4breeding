@@ -1,0 +1,44 @@
+id: PUB-008
+title: 'PanGraphRNA: An efficient and flexible bioinformatics platform for graph pangenome-based
+  RNA-seq data analysis'
+year: 2026
+journal: Journal of Integrative Plant Biology
+doi: 10.1111/jipb.70231
+authors: Yifan Bu; Zhixu Qiu; Wen Sun; Yishui Han; Yifan Liu; Jing Yang; Minggui Song;
+  Zenglin Li; Songyu Liu; Yuzhou Zhang; Chuang Ma
+member_ids: []
+species:
+- Arabidopsis thaliana
+- Oryza sativa
+- Zea mays
+tags: []
+status: published
+visible: true
+featured: true
+dataset_links:
+- dataset_id: At-RNA-001
+  relationship: Original
+  sample_subset: ''
+  notes: ''
+- dataset_id: Multi-RNA-EXT-001
+  relationship: Reused
+  sample_subset: ''
+  notes: ''
+- dataset_id: At-SCRNA-EXT-001
+  relationship: Reused
+  sample_subset: ''
+  notes: ''
+code_url: https://github.com/cma2015/PanGraphRNA
+summary: ''
+volume: '68'
+issue: '7'
+pages: 2001–2017
+abstract: PanGraphRNA is a Galaxy-based platform that uses graph pangenomes to reduce
+  the limitations of conventional single-reference transcriptome analysis. The workflow
+  covers graph construction, evaluation and downstream RNA-seq applications. Tests
+  with experimental and simulated Arabidopsis data show improvements in read mapping
+  and expression estimation; additional analyses recover drought-responsive genes
+  and flowering-related loci missed by the linear-reference approach. Applications
+  to rice and maize illustrate its utility across plant species.
+abstract_kind: summary
+abstract_source: https://pubmed.ncbi.nlm.nih.gov/41858069/

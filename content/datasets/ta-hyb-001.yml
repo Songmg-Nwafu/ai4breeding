@@ -1,0 +1,25 @@
+id: Ta-HYB-001
+title: Wheat heat-stress hybrid transcriptome
+species:
+- Triticum aestivum
+assays:
+- Iso-Seq
+- RNA-seq
+cultivar: Chinese Spring
+tissue: Flag leaves; grains
+design: 'Heat stress: 0, 5, 10, 30 min, 1 and 4 h (short-read time series)'
+origin: Original
+description: Hybrid sequencing supports full-length transcript discovery and temporal heat-response analysis.
+accessions:
+- repository: NCBI SRA
+  accession: SRP128236
+  url: https://www.ncbi.nlm.nih.gov/sra/?term=SRP128236
+  note: ''
+verification: Reported in publication
+additional_url: https://doi.org/10.5281/zenodo.2541477
+status: public
+visible: true
+platform: ''
+file_formats: []
+sample_count: null
+run_count: null

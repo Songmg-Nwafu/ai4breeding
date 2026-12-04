@@ -1,0 +1,12 @@
+id: CRR2748343
+dataset_id: At-RNA-001
+sample_id: Sha_WW_rep2
+species: Arabidopsis thaliana
+cultivar: Sha
+treatment: WW
+biological_replicate: '2'
+biosample: SAMC7142239
+experiment_accession: CRX2571263
+run_accession: CRR2748343
+platform: Illumina HiSeq X Ten
+file_format: paired-end FASTQ

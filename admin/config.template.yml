@@ -1,0 +1,596 @@
+backend:
+  name: github
+  repo: OWNER/REPOSITORY
+  branch: main
+  base_url: https://YOUR-OAUTH-WORKER.example.com
+  auth_endpoint: auth
+  open_authoring: false
+publish_mode: editorial_workflow
+media_folder: assets/uploads
+public_folder: /assets/uploads
+show_preview_links: false
+editor:
+  preview: false
+collections:
+- name: members
+  label: Members & Alumni
+  folder: content/members
+  create: true
+  delete: false
+  publish: false
+  extension: yml
+  format: yaml
+  identifier_field: id
+  slug: '{{slug}}'
+  summary: '{{name}} · {{role}} · {{status}}'
+  fields:
+  - name: id
+    label: Permanent ID
+    widget: string
+    required: true
+    pattern:
+    - ^[A-Za-z0-9][A-Za-z0-9-]{1,79}$
+    - Use 2–80 letters, digits and hyphens
+    hint: 'Choose once; never change after creation. Example: member-001, PUB-009,
+      Ta-DRS-001.'
+  - name: name
+    label: English name
+    widget: string
+    required: true
+  - name: name_zh
+    label: 中文姓名
+    widget: string
+    required: false
+  - name: role
+    label: Role
+    widget: select
+    required: true
+    options:
+    - label: Principal Investigator
+      value: pi
+    - label: Faculty
+      value: faculty
+    - label: Postdoctoral Researcher
+      value: postdoc
+    - label: Ph.D. Student
+      value: phd
+    - label: Master's Student
+      value: master
+    default: phd
+  - name: title
+    label: Academic title
+    widget: string
+    required: false
+  - name: status
+    label: Status
+    widget: select
+    required: true
+    options:
+    - active
+    - graduated
+    - departed
+    default: active
+  - name: join_year
+    label: Join Year
+    widget: number
+    required: false
+    value_type: int
+  - name: graduation_year
+    label: Graduation Year
+    widget: number
+    required: false
+    value_type: int
+  - name: degree
+    label: Degree
+    widget: string
+    required: false
+  - name: current_affiliation
+    label: Current Affiliation
+    widget: string
+    required: false
+  - name: current_position
+    label: Current Position
+    widget: string
+    required: false
+  - name: image
+    label: Portrait (required)
+    widget: image
+    required: true
+    choose_url: false
+    hint: Upload a JPG, PNG or WebP photo approved for public display; recommended
+      800 × 1000 px.
+  - name: research_interests
+    label: Research Interests
+    widget: list
+    required: false
+  - name: email
+    label: Public email
+    widget: string
+    required: false
+  - name: orcid_url
+    label: Orcid Url
+    widget: string
+    required: false
+  - name: github_url
+    label: Public GitHub profile URL
+    widget: string
+    required: false
+    hint: https://github.com/username
+  - name: scholar_url
+    label: Scholar Url
+    widget: string
+    required: false
+  - name: website_url
+    label: Website Url
+    widget: string
+    required: false
+  - name: biography
+    label: Biography
+    widget: markdown
+    required: false
+  - name: display_order
+    label: Display Order
+    widget: number
+    required: false
+    value_type: int
+    default: 100
+  - name: visible
+    label: Display on website (public content only)
+    widget: boolean
+    required: true
+    default: true
+  view_filters:
+  - label: Current members
+    field: status
+    pattern: active
+  - label: Alumni / graduates
+    field: status
+    pattern: graduated|departed
+- name: publications
+  label: Publications
+  folder: content/publications
+  create: true
+  delete: false
+  publish: false
+  extension: yml
+  format: yaml
+  identifier_field: id
+  slug: '{{slug}}'
+  summary: '{{year}} · {{title}}'
+  fields:
+  - name: id
+    label: Permanent ID
+    widget: string
+    required: true
+    pattern:
+    - ^[A-Za-z0-9][A-Za-z0-9-]{1,79}$
+    - Use 2–80 letters, digits and hyphens
+    hint: 'Choose once; never change after creation. Example: member-001, PUB-009,
+      Ta-DRS-001.'
+  - name: doi
+    label: DOI (use the import assistant to fetch metadata)
+    widget: string
+    required: false
+    hint: Optional for works without DOI. Open /admin/import.html to fetch title,
+      authors and journal.
+  - name: title
+    label: Title
+    widget: string
+    required: true
+  - name: authors
+    label: Authors (separate by semicolon)
+    widget: text
+    required: false
+  - name: journal
+    label: Journal
+    widget: string
+    required: true
+  - name: year
+    label: Year
+    widget: number
+    required: true
+    value_type: int
+  - name: volume
+    label: Volume
+    widget: string
+    required: false
+  - name: issue
+    label: Issue
+    widget: string
+    required: false
+  - name: pages
+    label: Pages
+    widget: string
+    required: false
+  - name: status
+    label: Status
+    widget: select
+    required: true
+    options:
+    - published
+    - preprint
+    - accepted
+    default: published
+  - name: member_ids
+    label: Member Ids
+    widget: relation
+    required: false
+    collection: members
+    search_fields:
+    - id
+    - name
+    value_field: id
+    display_fields:
+    - name
+    - id
+    multiple: true
+  - name: species
+    label: Species
+    widget: list
+    required: false
+  - name: tags
+    label: Tags
+    widget: list
+    required: false
+  - name: dataset_links
+    label: Associated datasets
+    widget: list
+    required: false
+    fields:
+    - name: dataset_id
+      label: Dataset Id
+      widget: relation
+      required: true
+      collection: datasets
+      search_fields:
+      - id
+      - title
+      value_field: id
+      display_fields:
+      - title
+      - id
+    - name: relationship
+      label: Relationship
+      widget: select
+      required: true
+      options:
+      - Original
+      - Reused
+      - Derived
+      default: Original
+    - name: sample_subset
+      label: Sample Subset
+      widget: string
+      required: false
+    - name: notes
+      label: Notes
+      widget: string
+      required: false
+  - name: code_url
+    label: Code Url
+    widget: string
+    required: false
+  - name: pdf_url
+    label: Pdf Url
+    widget: string
+    required: false
+  - name: abstract
+    label: Abstract / editorial summary
+    widget: markdown
+    required: true
+    hint: Use your own summary, or a publisher/author abstract that you have permission
+      to republish.
+  - name: abstract_kind
+    label: Abstract Kind
+    widget: select
+    required: true
+    options:
+    - label: Editorial summary (paraphrased)
+      value: summary
+    - label: Authorized original abstract
+      value: authorized
+    default: summary
+  - name: abstract_source
+    label: Abstract source URL
+    widget: string
+    required: false
+    hint: Link to the article or PubMed record
+  - name: summary
+    label: Legacy research summary (optional)
+    widget: markdown
+    required: false
+  - name: featured
+    label: Featured
+    widget: boolean
+    required: false
+    default: false
+  - name: visible
+    label: Display on website (public content only)
+    widget: boolean
+    required: true
+    default: true
+- name: datasets
+  label: Data resources
+  folder: content/datasets
+  create: true
+  delete: false
+  publish: false
+  extension: yml
+  format: yaml
+  identifier_field: id
+  slug: '{{slug}}'
+  summary: '{{id}} · {{title}}'
+  fields:
+  - name: id
+    label: Permanent ID
+    widget: string
+    required: true
+    pattern:
+    - ^[A-Za-z0-9][A-Za-z0-9-]{1,79}$
+    - Use 2–80 letters, digits and hyphens
+    hint: 'Choose once; never change after creation. Example: member-001, PUB-009,
+      Ta-DRS-001.'
+  - name: title
+    label: Title
+    widget: string
+    required: true
+  - name: species
+    label: Species
+    widget: list
+    required: true
+  - name: assays
+    label: Sequencing technologies
+    widget: list
+    required: true
+  - name: cultivar
+    label: Cultivar
+    widget: string
+    required: false
+  - name: genotype
+    label: Genotype
+    widget: string
+    required: false
+  - name: tissue
+    label: Tissue
+    widget: string
+    required: false
+  - name: design
+    label: Experimental design
+    widget: text
+    required: false
+  - name: stage
+    label: Stage
+    widget: string
+    required: false
+  - name: platform
+    label: Platform
+    widget: string
+    required: false
+  - name: kit
+    label: Sequencing kit / chemistry
+    widget: string
+    required: false
+  - name: reference_genome
+    label: Reference Genome
+    widget: string
+    required: false
+  - name: sample_count
+    label: Sample Count
+    widget: number
+    required: false
+    value_type: int
+  - name: run_count
+    label: Run Count
+    widget: number
+    required: false
+    value_type: int
+  - name: file_formats
+    label: File Formats
+    widget: list
+    required: false
+  - name: origin
+    label: Origin
+    widget: select
+    required: true
+    options:
+    - Original
+    - Reused
+    - Derived
+    default: Original
+  - name: description
+    label: Description
+    widget: text
+    required: true
+  - name: accessions
+    label: Accessions
+    widget: list
+    required: false
+    fields:
+    - name: repository
+      label: Repository
+      widget: string
+      required: true
+    - name: accession
+      label: Accession
+      widget: string
+      required: true
+    - name: url
+      label: Url
+      widget: string
+      required: true
+    - name: note
+      label: Note
+      widget: string
+      required: false
+  - name: verification
+    label: Verification
+    widget: text
+    required: false
+  - name: additional_url
+    label: Additional Url
+    widget: string
+    required: false
+  - name: status
+    label: Status
+    widget: select
+    required: true
+    options:
+    - public
+    - pending
+    - restricted
+    default: pending
+  - name: visible
+    label: Display on website (public content only)
+    widget: boolean
+    required: true
+    default: true
+- name: samples
+  label: Sample / Run metadata
+  folder: content/samples
+  create: true
+  delete: false
+  publish: false
+  extension: yml
+  format: yaml
+  identifier_field: id
+  slug: '{{slug}}'
+  summary: '{{dataset_id}} · {{run_accession}}'
+  fields:
+  - name: id
+    label: Permanent ID
+    widget: string
+    required: true
+    pattern:
+    - ^[A-Za-z0-9][A-Za-z0-9-]{1,79}$
+    - Use 2–80 letters, digits and hyphens
+    hint: 'Choose once; never change after creation. Example: member-001, PUB-009,
+      Ta-DRS-001.'
+  - name: dataset_id
+    label: Dataset Id
+    widget: relation
+    required: true
+    collection: datasets
+    search_fields:
+    - id
+    - title
+    value_field: id
+    display_fields:
+    - title
+    - id
+  - name: sample_id
+    label: Sample Id
+    widget: string
+    required: true
+  - name: run_accession
+    label: Run Accession
+    widget: string
+    required: true
+  - name: species
+    label: Species
+    widget: string
+    required: false
+  - name: cultivar
+    label: Cultivar
+    widget: string
+    required: false
+  - name: genotype
+    label: Genotype
+    widget: string
+    required: false
+  - name: tissue
+    label: Tissue
+    widget: string
+    required: false
+  - name: treatment
+    label: Treatment
+    widget: string
+    required: false
+  - name: biological_replicate
+    label: Biological Replicate
+    widget: string
+    required: false
+  - name: library_type
+    label: Library Type
+    widget: string
+    required: false
+  - name: biosample
+    label: Biosample
+    widget: string
+    required: false
+  - name: experiment_accession
+    label: Experiment Accession
+    widget: string
+    required: false
+  - name: platform
+    label: Platform
+    widget: string
+    required: false
+  - name: file_format
+    label: File Format
+    widget: string
+    required: false
+  - name: notes
+    label: Notes
+    widget: string
+    required: false
+- name: settings
+  label: Website settings
+  delete: false
+  publish: false
+  files:
+  - name: site
+    label: Home & lab information
+    file: site.yml
+    fields:
+    - name: title
+      label: Title
+      widget: string
+      required: true
+    - name: institution
+      label: Institution
+      widget: string
+      required: true
+    - name: tagline
+      label: Tagline
+      widget: string
+      required: true
+    - name: intro
+      label: Intro
+      widget: text
+      required: true
+    - name: research
+      label: Research
+      widget: list
+      required: false
+      fields:
+      - name: title
+        label: Title
+        widget: string
+        required: true
+      - name: description
+        label: Description
+        widget: text
+        required: true
+    - name: contact_email
+      label: Contact Email
+      widget: string
+      required: false
+    - name: hero_image
+      label: Hero Image
+      widget: image
+      required: false
+      choose_url: false
+    - name: repository
+      label: Repository
+      widget: string
+      required: false
+      hint: OWNER/REPOSITORY
+    - name: site_url
+      label: Site Url
+      widget: string
+      required: false
+      hint: Origin only, no trailing slash or project path
+    - name: oauth_base_url
+      label: Oauth Base Url
+      widget: string
+      required: false

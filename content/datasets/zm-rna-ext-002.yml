@@ -1,0 +1,20 @@
+id: Zm-RNA-EXT-002
+title: Maize reproductive transcriptomes
+species:
+- Zea mays
+assays:
+- RNA-seq
+cultivar: Not curated
+tissue: Reproductive tissues; developing seeds; leaf
+design: 13 tissue samples
+origin: Reused
+description: Public data from Davidson et al. (2011) used for regulatory relationship benchmarking.
+accessions: []
+verification: Original accession pending
+additional_url: https://doi.org/10.3835/plantgenome2011.05.0015
+status: pending
+visible: true
+platform: ''
+file_formats: []
+sample_count: null
+run_count: null

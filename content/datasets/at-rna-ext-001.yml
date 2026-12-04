@@ -1,0 +1,28 @@
+id: At-RNA-EXT-001
+title: Arabidopsis RNA-seq expression benchmark
+species:
+- Arabidopsis thaliana
+assays:
+- RNA-seq
+cultivar: Not curated
+tissue: Not curated
+design: Expression-distribution benchmarking
+origin: Reused
+description: Public RNA-seq expression data used to compare correlation methods.
+accessions:
+- repository: NCBI GEO
+  accession: GSM838184
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM838184
+  note: ''
+- repository: NCBI GEO
+  accession: GSM764078
+  url: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM764078
+  note: ''
+verification: Reported in publication; sample-level accessions
+additional_url: ''
+status: public
+visible: true
+platform: ''
+file_formats: []
+sample_count: null
+run_count: null

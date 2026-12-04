@@ -1,0 +1,31 @@
+id: PUB-005
+title: Evolutionary Implications of the RNA N6-Methyladenosine Methylome in Plants
+year: 2022
+journal: Molecular Biology and Evolution
+doi: 10.1093/molbev/msab299
+authors: Zhenyan Miao; Ting Zhang; Bin Xie; Yuhong Qi; Chuang Ma
+member_ids: []
+species:
+- Multiple species
+tags: []
+status: published
+visible: true
+featured: false
+dataset_links:
+- dataset_id: Multi-M6A-001
+  relationship: Original
+  sample_subset: ''
+  notes: ''
+code_url: ''
+summary: ''
+volume: '39'
+issue: '1'
+pages: msab299
+abstract: A comparative analysis of RNA m6A landscapes across 13 plant species investigates
+  how methylation changes over evolutionary time. Ancient orthologs tend to retain
+  methylation more consistently, while variation among duplicated genes is associated
+  with sequence divergence and differences in expression and translational efficiency.
+  The study examines contributions from whole-genome and local duplications and provides
+  a multi-species resource for studying the evolution of RNA regulation.
+abstract_kind: summary
+abstract_source: https://pubmed.ncbi.nlm.nih.gov/34633447/

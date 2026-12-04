@@ -1,0 +1,20 @@
+id: At-M6A-EXT-001
+title: Arabidopsis reference m6A peaks
+species:
+- Arabidopsis thaliana
+assays:
+- m6A profiles
+cultivar: Wild type
+tissue: Seedlings
+design: See source database
+origin: Reused
+description: Reference m6A peaks compared with ECT1 RIP-seq binding sites.
+accessions: []
+verification: Underlying sequencing accession pending
+additional_url: ''
+status: pending
+visible: true
+platform: ''
+file_formats: []
+sample_count: null
+run_count: null

@@ -1,0 +1,16 @@
+title: MaLab
+institution: Northwest A&F University
+tagline: Plant biology, genomics and computational biology
+intro: We study plant regulatory mechanisms through experimental biology, multi-omics and computational approaches.
+research:
+  - title: Plant stress biology
+    description: Environmental responses and adaptation in plants.
+  - title: RNA regulation
+    description: RNA modifications, transcriptomes and gene regulation.
+  - title: Computational genomics
+    description: Bioinformatics methods and reproducible multi-omics analysis.
+contact_email: ''
+hero_image: ''
+repository: ''
+site_url: ''
+oauth_base_url: ''

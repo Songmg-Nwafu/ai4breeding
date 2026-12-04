@@ -1,0 +1,30 @@
+id: PUB-004
+title: Evolution of the RNA N6-Methyladenosine Methylome Mediated by Genomic Duplication
+year: 2020
+journal: Plant Physiology
+doi: 10.1104/pp.19.00323
+authors: Zhenyan Miao; Ting Zhang; Yuhong Qi; Jie Song; Zhaoxue Han; Chuang Ma
+member_ids: []
+species:
+- Zea mays
+tags: []
+status: published
+visible: true
+featured: false
+dataset_links:
+- dataset_id: Zm-M6A-001
+  relationship: Original
+  sample_subset: ''
+  notes: ''
+code_url: ''
+summary: ''
+volume: '182'
+issue: '1'
+pages: 345–360
+abstract: This study examines maize RNA methylation in the context of genome evolution.
+  By integrating m6A profiles with analyses of gene duplication and subgenome history,
+  it identifies associations between RNA methylation, biased retention of duplicated
+  genes and transposable elements. The findings provide a framework for investigating
+  how duplication and subsequent genomic divergence shape plant epitranscriptomes.
+abstract_kind: summary
+abstract_source: https://pmc.ncbi.nlm.nih.gov/articles/PMC6945827/

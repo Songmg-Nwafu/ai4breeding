@@ -1,0 +1,32 @@
+id: PUB-002
+title: A systems approach to a spatio-temporal understanding of the drought stress
+  response in maize
+year: 2017
+journal: Scientific Reports
+doi: 10.1038/s41598-017-06929-y
+authors: Zhenyan Miao; Zhaoxue Han; Ting Zhang; Siyuan Chen; Chuang Ma
+member_ids: []
+species:
+- Zea mays
+tags: []
+status: published
+visible: true
+featured: false
+dataset_links:
+- dataset_id: Zm-RNA-EXT-001
+  relationship: Reused
+  sample_subset: ''
+  notes: ''
+code_url: ''
+summary: ''
+volume: '7'
+issue: ''
+pages: '6590'
+abstract: The study investigates how maize responds to water limitation across organs
+  and developmental stages. A coexpression network derived from expression profiles
+  spanning three tissues and four stages was used to identify candidate hub genes
+  and examine their connections with gene duplication, selection and regulatory processes.
+  The network analysis provides a systems-level resource for exploring the spatial
+  and temporal organization of drought responses.
+abstract_kind: summary
+abstract_source: https://doi.org/10.1038/s41598-017-06929-y

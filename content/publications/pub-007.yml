@@ -1,0 +1,37 @@
+id: PUB-007
+title: The N6-methyladenosine reader ECT1 regulates seed germination via gibberellic
+  acid- and phytochrome B-mediated signaling
+year: 2025
+journal: Plant Physiology
+doi: 10.1093/plphys/kiaf180
+authors: Zenglin Li; Yuhang Ma; Wen Sun; Pengjun Ding; Yifan Bu; Yuhong Qi; Tingrui
+  Shi; Chengchao Jia; Beilei Lei; Chuang Ma
+member_ids: []
+species:
+- Arabidopsis thaliana
+tags: []
+status: published
+visible: true
+featured: true
+dataset_links:
+- dataset_id: At-RIP-001
+  relationship: Original
+  sample_subset: ''
+  notes: ''
+- dataset_id: At-M6A-EXT-001
+  relationship: Reused
+  sample_subset: ''
+  notes: ''
+code_url: ''
+summary: ''
+volume: '198'
+issue: '1'
+pages: kiaf180
+abstract: This study investigates how the Arabidopsis RNA methylation reader ECT1
+  contributes to seed germination. ECT1 recognizes m6A-modified RNA and can form homodimers
+  that support its stability. Genetic and molecular analyses connect ECT1-dependent
+  regulation with gibberellin and phytochrome B signaling, illustrating how RNA modification
+  recognition participates in the coordination of hormonal and light-responsive germination
+  pathways.
+abstract_kind: summary
+abstract_source: https://pubmed.ncbi.nlm.nih.gov/40351299/
