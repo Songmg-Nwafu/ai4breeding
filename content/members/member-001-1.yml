@@ -1,0 +1,11 @@
+id: member-001
+name: Minggui Song
+name_zh: 宋明桂
+role: phd
+status: active
+join_year: 2023
+graduation_year: 2023
+image: /assets/uploads/宋明桂_生活照2.jpg
+email: mingguisong2023@gmail.com
+display_order: 100
+visible: true
