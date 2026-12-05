@@ -1,0 +1,15 @@
+id: member-86f95ba1-6630-4998-b080-45b03272b3fd
+name: Chuang Ma
+name_zh: 马闯
+role: pi
+title: Professor
+status: active
+join_year: 2014
+degree: PhD
+image: /assets/uploads/c29856b78640469698a0c9da7ed86b56.jpg
+email: cma@nwafu.edu.cn
+github_url: https://github.com/cma2015
+scholar_url: https://scholar.google.com/citations?user=UaWkSkIAAAAJ&hl=zh-CN
+website_url: http://bioinfo.nwafu.edu.cn
+display_order: 100
+visible: true
