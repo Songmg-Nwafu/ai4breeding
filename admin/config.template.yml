@@ -13,7 +13,7 @@ editor:
   preview: false
 collections:
 - name: members
-  label: Members & Alumni
+  label: Members & Alumni（成员与毕业生）
   folder: content/members
   create: true
   delete: false
@@ -22,132 +22,161 @@ collections:
   format: yaml
   identifier_field: id
   slug: '{{slug}}'
-  summary: '{{name}} · {{role}} · {{status}}'
+  summary: '{{name}} · {{name_zh}} · {{role}} · {{status}}'
   fields:
   - name: id
-    label: Permanent ID
-    widget: string
+    label: Permanent ID (automatic)（永久编号（自动生成））
+    widget: uuid
     required: true
+    prefix: member-
+    read_only: true
     pattern:
     - ^[A-Za-z0-9][A-Za-z0-9-]{1,79}$
-    - Use 2–80 letters, digits and hyphens
-    hint: 'Choose once; never change after creation. Example: member-001, PUB-009,
-      Ta-DRS-001.'
+    - Use 2–80 letters, digits and hyphens（仅允许英文字母、数字和连字符）
+    hint: 系统自动生成，已有编号不变，无需手填。
   - name: name
-    label: English name
-    widget: string
+    label: English name（英文姓名）
+    widget: malab_member_text
     required: true
+    hint: 填写英文全名，与论文署名尽量一致。
   - name: name_zh
-    label: 中文姓名
+    label: Chinese name（中文姓名）
     widget: string
     required: false
+    hint: 可选；填写真实中文姓名。
   - name: role
-    label: Role
+    label: Role（成员类别）
     widget: select
     required: true
     options:
-    - label: Principal Investigator
-      value: pi
-    - label: Faculty
-      value: faculty
-    - label: Postdoctoral Researcher
-      value: postdoc
-    - label: Ph.D. Student
-      value: phd
-    - label: Master's Student
-      value: master
+    - value: pi
+      label: Principal Investigator（实验室负责人）
+    - value: faculty
+      label: Faculty（其他教师）
+    - value: postdoc
+      label: Postdoctoral Researcher（博士后）
+    - value: phd
+      label: Ph.D. Student（博士生）
+    - value: master
+      label: Master's Student（硕士生）
     default: phd
+    hint: 选择实际身份；毕业生保留原学生类别。
   - name: title
-    label: Academic title
+    label: Academic title（职称）
     widget: string
     required: false
+    hint: 请填写职称；可选，未知可留空。
   - name: status
-    label: Status
+    label: Status（状态）
     widget: select
     required: true
     options:
-    - active
-    - graduated
-    - departed
+    - value: active
+      label: active（在读 / 在职）
+    - value: graduated
+      label: graduated（已毕业）
+    - value: departed
+      label: departed（已离组）
     default: active
+    hint: 在读 / 在职选 Active，毕业选 Graduated，其他离组选 Departed。
   - name: join_year
-    label: Join Year
-    widget: number
+    label: Join Year（入组年份）
+    widget: malab_year
     required: false
     value_type: int
+    hint: 学生必填，四位年份，如 2023。
   - name: graduation_year
-    label: Graduation Year
-    widget: number
+    label: Graduation Year（实际毕业年份）
+    widget: malab_year
     required: false
     value_type: int
+    hint: 仅已毕业学生填写实际毕业年份；在读不填。
+  - name: expected_graduation_year
+    label: Expected graduation year（预计毕业年份）
+    widget: malab_year
+    required: false
+    hint: 仅在读学生可选，预计年份不是实际毕业年份。
   - name: degree
-    label: Degree
-    widget: string
+    label: Degree（学位）
+    widget: malab_degree
     required: false
+    hint: 已毕业学生必填，如 PhD / MSc。
   - name: current_affiliation
-    label: Current Affiliation
+    label: Current Affiliation（当前单位）
     widget: string
     required: false
+    hint: 可选，毕业去向或当前公开单位。
   - name: current_position
-    label: Current Position
+    label: Current Position（当前职位）
     widget: string
     required: false
+    hint: 可选，当前公开职位。
   - name: image
-    label: Portrait (required)
+    label: Portrait (required)（个人照片）
     widget: image
     required: true
     choose_url: false
-    hint: Upload a JPG, PNG or WebP photo approved for public display; recommended
-      800 × 1000 px.
+    hint: 必须上传获准公开的 JPG、PNG 或 WebP；可用上方照片工具自动生成安全文件名。
+    pattern:
+    - ^/?assets/(?:images|uploads)/.+\.(?:[Jj][Pp][Ee]?[Gg]|[Pp][Nn][Gg]|[Ww][Ee][Bb][Pp])$
+    - 请选择 assets/images 或 assets/uploads 中的 JPG、PNG、WebP 照片。
   - name: research_interests
-    label: Research Interests
+    label: Research Interests（研究方向）
     widget: list
     required: false
+    hint: 英文关键词，多个关键词用英文逗号分隔。
   - name: email
-    label: Public email
-    widget: string
+    label: Public email（公开邮箱）
+    widget: malab_member_text
     required: false
+    hint: 仅填写获准公开的邮箱。
   - name: orcid_url
-    label: Orcid Url
+    label: Orcid Url（ORCID 链接）
     widget: string
     required: false
+    hint: 请填写ORCID 链接；可选，未知可留空。
   - name: github_url
-    label: Public GitHub profile URL
+    label: Public GitHub profile URL（GitHub 主页）
     widget: string
     required: false
-    hint: https://github.com/username
+    hint: 填写完整链接，如 https://github.com/username。
   - name: scholar_url
-    label: Scholar Url
+    label: Scholar Url（Google Scholar 主页）
     widget: string
     required: false
+    hint: 请填写Google Scholar 主页；可选，未知可留空。
   - name: website_url
-    label: Website Url
+    label: Website Url（个人网站）
     widget: string
     required: false
+    hint: 请填写个人网站；可选，未知可留空。
   - name: biography
-    label: Biography
+    label: Biography（个人简介）
     widget: markdown
     required: false
+    hint: 建议使用英文；支持 Markdown。
   - name: display_order
-    label: Display Order
+    label: Display Order（展示顺序）
     widget: number
     required: false
     value_type: int
     default: 100
+    hint: 默认 100；数字越小越靠前，同值自动排序。
   - name: visible
-    label: Display on website (public content only)
+    label: Display on website (public content only)（公开展示）
     widget: boolean
     required: true
     default: true
+    hint: 开启后可在网站展示。公开仓库中的草稿也可被看到，请勿填入保密内容。
   view_filters:
-  - label: Current members
+  - label: Current members（在读 / 在职）
     field: status
-    pattern: active
-  - label: Alumni / graduates
+    pattern: ^active$
+  - label: Alumni（毕业及离组）
     field: status
-    pattern: graduated|departed
+    pattern: ^(graduated|departed)$
 - name: publications
-  label: Publications
+  label: Publications（发表文章）
   folder: content/publications
   create: true
   delete: false
@@ -159,158 +188,191 @@ collections:
   summary: '{{year}} · {{title}}'
   fields:
   - name: id
-    label: Permanent ID
-    widget: string
+    label: Permanent ID (automatic)（永久编号（自动生成））
+    widget: uuid
     required: true
+    prefix: pub-
+    read_only: true
     pattern:
     - ^[A-Za-z0-9][A-Za-z0-9-]{1,79}$
-    - Use 2–80 letters, digits and hyphens
-    hint: 'Choose once; never change after creation. Example: member-001, PUB-009,
-      Ta-DRS-001.'
+    - Use 2–80 letters, digits and hyphens（仅允许英文字母、数字和连字符）
+    hint: 系统自动生成，已有编号不变，无需手填。
   - name: doi
-    label: DOI (use the import assistant to fetch metadata)
-    widget: string
+    label: DOI (use the import assistant to fetch metadata)（论文 DOI）
+    widget: malab_doi
     required: false
-    hint: Optional for works without DOI. Open /admin/import.html to fetch title,
-      authors and journal.
+    hint: 通过 DOI 导入助手查询后，可直接打开已预填的新增文章表单；也可手工录入。
   - name: title
-    label: Title
+    label: Title（论文标题）
     widget: string
     required: true
+    hint: 请填写论文标题；必填。
   - name: authors
-    label: Authors (separate by semicolon)
+    label: Authors (separate by semicolon)（作者名单）
     widget: text
     required: false
+    hint: 保持论文作者顺序，使用英文分号分隔。
   - name: journal
-    label: Journal
+    label: Journal（期刊名称）
     widget: string
     required: true
+    hint: 请填写期刊名称；必填。
   - name: year
-    label: Year
+    label: Year（发表年份）
     widget: number
     required: true
     value_type: int
+    min: 1900
+    max: 2100
+    hint: 四位正式发表年份。
   - name: volume
-    label: Volume
+    label: Volume（卷号）
     widget: string
     required: false
+    hint: 请填写卷号；可选，未知可留空。
   - name: issue
-    label: Issue
+    label: Issue（期号）
     widget: string
     required: false
+    hint: 请填写期号；可选，未知可留空。
   - name: pages
-    label: Pages
+    label: Pages（页码或文章编号）
     widget: string
     required: false
+    hint: 请填写页码或文章编号；可选，未知可留空。
   - name: status
-    label: Status
+    label: Status（状态）
     widget: select
     required: true
     options:
-    - published
-    - preprint
-    - accepted
+    - value: published
+      label: published（正式发表）
+    - value: preprint
+      label: preprint（预印本）
+    - value: accepted
+      label: accepted（已接收未发表）
     default: published
+    hint: 正式发表选 Published，已公开预印本选 Preprint；未发表的 Accepted 不得公开展示。
   - name: member_ids
-    label: Member Ids
+    label: Member Ids（关联实验室成员）
     widget: relation
     required: false
     collection: members
     search_fields:
-    - id
     - name
+    - name_zh
+    - email
+    - id
     value_field: id
     display_fields:
     - name
-    - id
+    - name_zh
     multiple: true
+    hint: 通过英文名、中文名或邮箱搜索并选择已发布成员，无需记忆 ID。
   - name: species
-    label: Species
+    label: Species（物种）
     widget: list
     required: false
+    hint: 填写物种学名；多个物种用英文逗号分隔。
   - name: tags
-    label: Tags
+    label: Tags（研究关键词）
     widget: list
     required: false
+    hint: 请填写研究关键词；可选，未知可留空。
   - name: dataset_links
-    label: Associated datasets
+    label: Associated datasets（关联数据资源）
     widget: list
     required: false
     fields:
     - name: dataset_id
-      label: Dataset Id
+      label: Dataset Id（关联数据集）
       widget: relation
       required: true
       collection: datasets
       search_fields:
-      - id
       - title
+      - accessions.*.accession
+      - id
       value_field: id
       display_fields:
       - title
       - id
+      hint: 通过标题或 accession 搜索已发布数据集，无需输入 ID。
     - name: relationship
-      label: Relationship
+      label: Relationship（数据使用关系）
       widget: select
       required: true
       options:
-      - Original
-      - Reused
-      - Derived
+      - value: Original
+        label: Original（自主产生）
+      - value: Reused
+        label: Reused（复用公共数据）
+      - value: Derived
+        label: Derived（衍生数据）
       default: Original
+      hint: 请填写数据使用关系；必填。
     - name: sample_subset
-      label: Sample Subset
+      label: Sample Subset（使用的样品子集）
       widget: string
       required: false
+      hint: 请填写使用的样品子集；可选，未知可留空。
     - name: notes
-      label: Notes
+      label: Notes（备注）
       widget: string
       required: false
+      hint: 请填写备注；可选，未知可留空。
+    default: []
+    hint: 同一篇文章可关联多个数据集，选择原始、复用或衍生关系。
   - name: code_url
-    label: Code Url
+    label: Code Url（代码链接）
     widget: string
     required: false
+    hint: 请填写代码链接；可选，未知可留空。
   - name: pdf_url
-    label: Pdf Url
+    label: Pdf Url（合法公开的 PDF 链接）
     widget: string
     required: false
+    hint: 仅提供合法公开的 PDF 链接。
   - name: abstract
-    label: Abstract / editorial summary
+    label: Abstract / editorial summary（摘要或研究简介）
     widget: markdown
     required: true
-    hint: Use your own summary, or a publisher/author abstract that you have permission
-      to republish.
+    hint: 填写自行撰写的英文研究简介，或获得转载授权的原始摘要。
   - name: abstract_kind
-    label: Abstract Kind
+    label: Abstract Kind（摘要类型）
     widget: select
     required: true
     options:
-    - label: Editorial summary (paraphrased)
-      value: summary
-    - label: Authorized original abstract
-      value: authorized
+    - value: summary
+      label: Editorial summary (paraphrased)（编辑性简介）
+    - value: authorized
+      label: Authorized original abstract（获授权原始摘要）
     default: summary
+    hint: 根据实际摘要来源选择，不将编辑性简介冒充原文。
   - name: abstract_source
-    label: Abstract source URL
+    label: Abstract source URL（摘要来源链接）
     widget: string
     required: false
-    hint: Link to the article or PubMed record
+    hint: 原始文章或 PubMed 的 HTTPS 链接。
   - name: summary
-    label: Legacy research summary (optional)
+    label: Legacy research summary (optional)（旧版研究简介）
     widget: markdown
     required: false
+    hint: 请填写旧版研究简介；可选，未知可留空。
   - name: featured
-    label: Featured
+    label: Featured（首页代表性成果）
     widget: boolean
     required: false
     default: false
+    hint: 请填写首页代表性成果；可选，未知可留空。
   - name: visible
-    label: Display on website (public content only)
+    label: Display on website (public content only)（公开展示）
     widget: boolean
     required: true
     default: true
+    hint: 开启后可在网站展示。公开仓库中的草稿也可被看到，请勿填入保密内容。
 - name: datasets
-  label: Data resources
+  label: Data resources（测序数据资源）
   folder: content/datasets
   create: true
   delete: false
@@ -319,133 +381,168 @@ collections:
   format: yaml
   identifier_field: id
   slug: '{{slug}}'
-  summary: '{{id}} · {{title}}'
+  summary: '{{title}}'
   fields:
   - name: id
-    label: Permanent ID
-    widget: string
+    label: Permanent ID (automatic)（永久编号（自动生成））
+    widget: uuid
     required: true
+    prefix: dataset-
+    read_only: true
     pattern:
     - ^[A-Za-z0-9][A-Za-z0-9-]{1,79}$
-    - Use 2–80 letters, digits and hyphens
-    hint: 'Choose once; never change after creation. Example: member-001, PUB-009,
-      Ta-DRS-001.'
+    - Use 2–80 letters, digits and hyphens（仅允许英文字母、数字和连字符）
+    hint: 系统自动生成，已有编号不变，无需手填。
   - name: title
-    label: Title
+    label: Title（数据集名称）
     widget: string
     required: true
+    hint: 请填写数据集名称；必填。
   - name: species
-    label: Species
+    label: Species（物种）
     widget: list
     required: true
+    hint: 填写物种学名；多个物种用英文逗号分隔。
   - name: assays
-    label: Sequencing technologies
+    label: Sequencing technologies（测序技术）
     widget: list
     required: true
+    hint: 请填写测序技术；必填。
   - name: cultivar
-    label: Cultivar
+    label: Cultivar（品种 / 生态型）
     widget: string
     required: false
+    hint: 请填写品种 / 生态型；可选，未知可留空。
   - name: genotype
-    label: Genotype
+    label: Genotype（基因型）
     widget: string
     required: false
+    hint: 请填写基因型；可选，未知可留空。
   - name: tissue
-    label: Tissue
+    label: Tissue（组织）
     widget: string
     required: false
+    hint: 请填写组织；可选，未知可留空。
   - name: design
-    label: Experimental design
+    label: Experimental design（实验设计及处理条件）
     widget: text
     required: false
+    hint: 请填写实验设计及处理条件；可选，未知可留空。
   - name: stage
-    label: Stage
+    label: Stage（发育时期）
     widget: string
     required: false
+    hint: 请填写发育时期；可选，未知可留空。
   - name: platform
-    label: Platform
+    label: Platform（测序平台）
     widget: string
     required: false
+    hint: 请填写测序平台；可选，未知可留空。
   - name: kit
-    label: Sequencing kit / chemistry
+    label: Sequencing kit / chemistry（测序试剂盒 / 化学版本）
     widget: string
     required: false
+    hint: 请填写测序试剂盒 / 化学版本；可选，未知可留空。
   - name: reference_genome
-    label: Reference Genome
+    label: Reference Genome（参考基因组及版本）
     widget: string
     required: false
+    hint: 请填写参考基因组及版本；可选，未知可留空。
   - name: sample_count
-    label: Sample Count
+    label: Sample Count（样品数量）
     widget: number
     required: false
     value_type: int
+    min: 0
+    hint: 非负整数；未知留空。
   - name: run_count
-    label: Run Count
+    label: Run Count（测序运行数量）
     widget: number
     required: false
     value_type: int
+    min: 0
+    hint: 非负整数；未知留空。
   - name: file_formats
-    label: File Formats
+    label: File Formats（文件格式）
     widget: list
     required: false
+    hint: 请填写文件格式；可选，未知可留空。
   - name: origin
-    label: Origin
+    label: Origin（数据来源）
     widget: select
     required: true
     options:
-    - Original
-    - Reused
-    - Derived
+    - value: Original
+      label: Original（自主产生）
+    - value: Reused
+      label: Reused（复用公共数据）
+    - value: Derived
+      label: Derived（衍生数据）
     default: Original
+    hint: 请填写数据来源；必填。
   - name: description
-    label: Description
+    label: Description（介绍）
     widget: text
     required: true
+    hint: 请填写介绍；必填。
   - name: accessions
-    label: Accessions
+    label: Accessions（数据库登录号列表）
     widget: list
     required: false
     fields:
     - name: repository
-      label: Repository
+      label: Repository（数据库名称）
       widget: string
       required: true
+      hint: 例如 NCBI SRA、NCBI GEO 或 GSA。
     - name: accession
-      label: Accession
+      label: Accession（数据库登录号）
       widget: string
       required: true
+      hint: 请填写数据库登录号；必填。
     - name: url
-      label: Url
+      label: Url（访问链接）
       widget: string
       required: true
+      hint: 请填写访问链接；必填。
     - name: note
-      label: Note
+      label: Note（备注）
       widget: string
       required: false
+      hint: 请填写备注；可选，未知可留空。
+    default: []
+    hint: 可添加多个 NCBI 或 GSA 登录号；确保链接与编号对应。
   - name: verification
-    label: Verification
+    label: Verification（核实说明）
     widget: text
     required: false
+    hint: 记录数据来源、登录号核实情况及尚未确认的信息。
   - name: additional_url
-    label: Additional Url
+    label: Additional Url（其他资源链接）
     widget: string
     required: false
+    hint: 请填写其他资源链接；可选，未知可留空。
   - name: status
-    label: Status
+    label: Status（状态）
     widget: select
     required: true
     options:
-    - public
-    - pending
-    - restricted
+    - value: public
+      label: public（已公开）
+    - value: pending
+      label: pending（待核实 / 待公开）
+    - value: restricted
+      label: restricted（受限）
     default: pending
+    hint: Public 表示已公开且有数据库链接；Pending 为待核实；Restricted 不得公开展示。
   - name: visible
-    label: Display on website (public content only)
+    label: Display on website (public content only)（公开展示）
     widget: boolean
     required: true
     default: true
+    hint: 开启后可在网站展示。公开仓库中的草稿也可被看到，请勿填入保密内容。
 - name: samples
-  label: Sample / Run metadata
+  label: Sample / Run metadata（样品及测序 Run）
   folder: content/samples
   create: true
   delete: false
@@ -457,140 +554,171 @@ collections:
   summary: '{{dataset_id}} · {{run_accession}}'
   fields:
   - name: id
-    label: Permanent ID
-    widget: string
+    label: Permanent ID (automatic)（永久编号（自动生成））
+    widget: uuid
     required: true
+    prefix: sample-
+    read_only: true
     pattern:
     - ^[A-Za-z0-9][A-Za-z0-9-]{1,79}$
-    - Use 2–80 letters, digits and hyphens
-    hint: 'Choose once; never change after creation. Example: member-001, PUB-009,
-      Ta-DRS-001.'
+    - Use 2–80 letters, digits and hyphens（仅允许英文字母、数字和连字符）
+    hint: 系统自动生成，已有编号不变，无需手填。
   - name: dataset_id
-    label: Dataset Id
+    label: Dataset Id（关联数据集）
     widget: relation
     required: true
     collection: datasets
     search_fields:
-    - id
     - title
+    - accessions.*.accession
+    - id
     value_field: id
     display_fields:
     - title
     - id
+    hint: 通过标题或 accession 搜索已发布数据集，无需输入 ID。
   - name: sample_id
-    label: Sample Id
+    label: Sample Id（实验样品编号）
     widget: string
     required: true
+    hint: 请填写实验样品编号；必填。
   - name: run_accession
-    label: Run Accession
+    label: Run Accession（测序 Run 登录号）
     widget: string
     required: true
+    hint: 请填写测序 Run 登录号；必填。
   - name: species
-    label: Species
+    label: Species（物种）
     widget: string
     required: false
+    hint: 填写物种学名；多个物种用英文逗号分隔。
   - name: cultivar
-    label: Cultivar
+    label: Cultivar（品种 / 生态型）
     widget: string
     required: false
+    hint: 请填写品种 / 生态型；可选，未知可留空。
   - name: genotype
-    label: Genotype
+    label: Genotype（基因型）
     widget: string
     required: false
+    hint: 请填写基因型；可选，未知可留空。
   - name: tissue
-    label: Tissue
+    label: Tissue（组织）
     widget: string
     required: false
+    hint: 请填写组织；可选，未知可留空。
   - name: treatment
-    label: Treatment
+    label: Treatment（处理条件）
     widget: string
     required: false
+    hint: 请填写处理条件；可选，未知可留空。
   - name: biological_replicate
-    label: Biological Replicate
+    label: Biological Replicate（生物学重复）
     widget: string
     required: false
+    hint: 请填写生物学重复；可选，未知可留空。
   - name: library_type
-    label: Library Type
+    label: Library Type（文库类型）
     widget: string
     required: false
+    hint: 请填写文库类型；可选，未知可留空。
   - name: biosample
-    label: Biosample
+    label: Biosample（BioSample 登录号）
     widget: string
     required: false
+    hint: 请填写BioSample 登录号；可选，未知可留空。
   - name: experiment_accession
-    label: Experiment Accession
+    label: Experiment Accession（Experiment 登录号）
     widget: string
     required: false
+    hint: 请填写Experiment 登录号；可选，未知可留空。
   - name: platform
-    label: Platform
+    label: Platform（测序平台）
     widget: string
     required: false
+    hint: 请填写测序平台；可选，未知可留空。
   - name: file_format
-    label: File Format
+    label: File Format（文件格式）
     widget: string
     required: false
+    hint: 请填写文件格式；可选，未知可留空。
   - name: notes
-    label: Notes
+    label: Notes（备注）
     widget: string
     required: false
+    hint: 请填写备注；可选，未知可留空。
 - name: settings
-  label: Website settings
+  label: Website settings（网站设置）
   delete: false
   publish: false
   files:
   - name: site
-    label: Home & lab information
+    label: Home & lab information（首页与实验室信息）
     file: site.yml
     fields:
     - name: title
-      label: Title
+      label: Title（名称 / 标题）
       widget: string
       required: true
+      hint: 请填写名称 / 标题；必填。
     - name: institution
-      label: Institution
+      label: Institution（所属单位）
       widget: string
       required: true
+      hint: 请填写所属单位；必填。
     - name: tagline
-      label: Tagline
+      label: Tagline（网站副标题）
       widget: string
       required: true
+      hint: 请填写网站副标题；必填。
     - name: intro
-      label: Intro
+      label: Intro（实验室简介）
       widget: text
       required: true
+      hint: 请填写实验室简介；必填。
     - name: research
-      label: Research
+      label: Research（研究方向）
       widget: list
       required: false
       fields:
       - name: title
-        label: Title
+        label: Title（名称 / 标题）
         widget: string
         required: true
+        hint: 请填写名称 / 标题；必填。
       - name: description
-        label: Description
+        label: Description（介绍）
         widget: text
         required: true
+        hint: 请填写介绍；必填。
+      hint: 请填写研究方向；可选，未知可留空。
     - name: contact_email
-      label: Contact Email
+      label: Contact Email（实验室公开邮箱）
       widget: string
       required: false
+      hint: 请填写实验室公开邮箱；可选，未知可留空。
     - name: hero_image
-      label: Hero Image
+      label: Hero Image（首页图片）
       widget: image
       required: false
       choose_url: false
+      hint: 上传获准公开的首页图片。
     - name: repository
-      label: Repository
+      label: Repository（GitHub 仓库）
       widget: string
       required: false
-      hint: OWNER/REPOSITORY
+      hint: GitHub 仓库填写 OWNER/REPOSITORY；一般不修改。
     - name: site_url
-      label: Site Url
+      label: Site Url（网站域名）
       widget: string
       required: false
-      hint: Origin only, no trailing slash or project path
+      hint: 仅填写 HTTPS 域名，不包含仓库路径及末尾斜杠。
     - name: oauth_base_url
-      label: Oauth Base Url
+      label: Oauth Base Url（OAuth 代理地址）
       widget: string
       required: false
+      hint: 已配置的 Worker HTTPS 地址，无需日常修改。
+slug:
+  encoding: unicode
+  clean_accents: true
+  sanitize_replacement: '-'

@@ -2,8 +2,8 @@
 """Validate canonical YAML, construct reverse indices, render page bodies and prepare Jekyll source.
 --preview renders the same bodies and adapted LWT shell offline, without Ruby.
 """
-import argparse, collections, csv, datetime, html, json, os, pathlib, re, shutil, sys
-from urllib.parse import urlsplit
+import argparse, collections, csv, datetime, html, json, os, pathlib, re, shutil, sys, unicodedata
+from urllib.parse import urlsplit, unquote
 import yaml, mistune, bleach
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
@@ -11,7 +11,7 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 ROLES={'pi':'Principal Investigator','faculty':'Faculty','postdoc':'Postdoctoral Researchers','phd':'Ph.D. Students','master':"Master's Students"}
 SAMPLE_COLUMNS=['dataset_id','sample_id','species','cultivar','genotype','tissue','treatment','biological_replicate','library_type','biosample','experiment_accession','run_accession','platform','file_format','notes']
 DEFAULTS={
-'members':dict(name_zh='',title='',status='active',visible=True,image='',join_year=None,graduation_year=None,degree='',research_interests=[],email='',orcid_url='',github_url='',scholar_url='',website_url='',biography='',current_affiliation='',current_position='',display_order=100),
+'members':dict(name_zh='',title='',status='active',visible=True,image='',join_year=None,graduation_year=None,expected_graduation_year=None,degree='',research_interests=[],email='',orcid_url='',github_url='',scholar_url='',website_url='',biography='',current_affiliation='',current_position='',display_order=100),
 'publications':dict(title='',authors='',journal='',year=None,doi='',member_ids=[],species=[],tags=[],status='published',visible=True,featured=False,dataset_links=[],summary='',abstract='',abstract_source='',abstract_kind='summary',volume='',issue='',pages='',pdf_url='',code_url=''),
 'datasets':dict(title='',species=[],assays=[],cultivar='',genotype='',tissue='',design='',stage='',platform='',kit='',reference_genome='',sample_count=None,run_count=None,file_formats=[],origin='Original',description='',accessions=[],verification='',additional_url='',status='pending',visible=True),
 'samples':dict(**{k:'' for k in SAMPLE_COLUMNS})}
@@ -33,7 +33,21 @@ def valid_url(u):
         p=urlsplit(u);return p.scheme=='https' and bool(p.hostname) and not p.username and not p.password and not any(x.isspace() for x in u)
     except ValueError:return False
 
-def image_path(v):return isinstance(v,str) and re.fullmatch(r'assets/(?:images|uploads)/[A-Za-z0-9_./ -]+\.(?:png|jpg|jpeg|webp|gif|svg)',v,re.I) and '..' not in pathlib.PurePosixPath(v).parts and (ROOT/v).is_file()
+def image_path(v):
+    if not isinstance(v,str) or not v.startswith(('assets/images/','assets/uploads/')):return False
+    if any(ord(c)<32 or ord(c)==127 or c in '\\?#%:<>' for c in v):return False
+    p=pathlib.PurePosixPath(v)
+    if '..' in p.parts or p.suffix.lower() not in ('.png','.jpg','.jpeg','.webp','.gif','.svg'):return False
+    try:
+        target=(ROOT/v).resolve()
+        return any(target.is_relative_to((ROOT/'assets'/folder).resolve()) for folder in ('images','uploads')) and target.is_file()
+    except (OSError,ValueError):return False
+
+def normalize_image(v):
+    # Decap may store URL-encoded paths; decode once and then validate repository-relative paths.
+    return unquote(str(v or '')).lstrip('/')
+
+def normname(v):return ''.join(c for c in unicodedata.normalize('NFKC',str(v or '')).casefold() if c.isalnum())
 def normdoi(v):return re.sub(r'^https?://(?:dx\.)?doi\.org/|^doi:\s*','',str(v).strip(),flags=re.I).lower()
 def load():
     cfg=yaml.safe_load((ROOT/'site.yml').read_text()); records={f:data(f) for f in DEFAULTS}; errors=[]; warnings=[]; indexes={}
@@ -44,6 +58,7 @@ def load():
         if r.get(k) and not valid_url(r[k]):err(r,f'{k} must be a valid HTTPS URL')
     def yr(r,k,required=False):
         v=r.get(k)
+        if isinstance(v,str) and re.fullmatch(r'[0-9]{4}',v):v=int(v);r[k]=v
         if v is None or v=='':
             r[k]=None
             if required:err(r,f'{k} required')
@@ -64,17 +79,27 @@ def load():
         if r['status'] not in ('active','graduated','departed'):err(r,'invalid member status')
         yr(r,'join_year',r.get('role') in ('phd','master'))
         yr(r,'graduation_year',r['status']=='graduated')
+        yr(r,'expected_graduation_year')
+        if r['expected_graduation_year'] and (r['status']!='active' or r.get('role') not in ('phd','master')):err(r,'expected_graduation_year is only for active students / 预计毕业年份仅限在读学生')
+        if r['join_year'] and r['expected_graduation_year'] and r['expected_graduation_year']<r['join_year']:err(r,'expected graduation precedes joining / 预计毕业年份早于入组年份')
         if r['status']=='graduated' and (r.get('role') not in ('phd','master') or not r['degree']):err(r,'graduated students require student role and degree')
-        if r['status']=='active' and r['graduation_year']:err(r,'active member must not have graduation_year')
+        if r['status']=='active' and r['graduation_year']:err(r,'active member must not have graduation_year / 在读或在职成员不能填写实际毕业年份，请使用预计毕业年份字段')
         if r['join_year'] and r['graduation_year'] and r['graduation_year']<r['join_year']:err(r,'graduation precedes joining')
         if type(r['display_order'])!=int:err(r,'display_order must be integer')
         if r['image']:
-            r['image']=str(r['image']).lstrip('/')
-            if not image_path(r['image']) or not r['image'].lower().endswith(('.jpg','.jpeg','.png','.webp')):err(r,'portrait must be an existing JPG, PNG or WebP in assets/images or assets/uploads')
+            r['image']=normalize_image(r['image'])
+            if not image_path(r['image']) or not r['image'].lower().endswith(('.jpg','.jpeg','.png','.webp')):err(r,f'portrait must be an existing JPG, PNG or WebP in assets/images or assets/uploads: {r["image"]!r} / 请检查图片路径、格式及是否提交到当前分支')
         elif r['visible']:err(r,'portrait required for public member')
         if r['email'] and not re.fullmatch(r'[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+',str(r['email'])):err(r,'invalid public email')
         check_list(r,'research_interests')
         for k in ('orcid_url','github_url','scholar_url','website_url'):url(r,k)
+    for key in ('name','name_zh','email'):
+        seen_members={}
+        for r in ms:
+            value=normname(r.get(key)) if key!='email' else str(r.get(key) or '').strip().casefold()
+            if not value:continue
+            if value in seen_members:warnings.append(f'{r.get("id")}: possible duplicate member ({key}) with {seen_members[value]} / 疑似重复成员，请审核')
+            else:seen_members[value]=r.get('id')
     dois=set()
     for p in ps:
         p['doi']=normdoi(p['doi']);yr(p,'year',True)
@@ -128,7 +153,7 @@ def load():
         k=(str(s['dataset_id']).lower(),str(s['run_accession']).upper())
         if k in seen:err(s,'duplicate run in dataset')
         seen.add(k)
-    cfg['hero_image']=str(cfg.get('hero_image') or '').lstrip('/')
+    cfg['hero_image']=normalize_image(cfg.get('hero_image'))
     if cfg.get('hero_image') and not image_path(cfg['hero_image']):errors.append('site.yml: invalid hero_image')
     for k in ('site_url','oauth_base_url'):
         if cfg.get(k) and (not valid_url(cfg[k]) or urlsplit(cfg[k]).path not in ('','/') or urlsplit(cfg[k]).query or urlsplit(cfg[k]).fragment):errors.append(f'site.yml: {k} must be HTTPS origin without path')
@@ -217,6 +242,7 @@ def build(cfg,ms,ps,ds,preview,base,repo,oauth):
     page('/data/','Data','data.html',datasets=ds,species=sorted(set(x for d in ds for x in d['species'])),assays=sorted(set(x for d in ds for x in d['assays'])),origins=sorted(set(d['origin'] for d in ds)),repositories=sorted(set(x for d in ds for x in d['repositories'])))
     for d in ds:page(d['path'],d['title'],'dataset.html',d=d,sample_columns=[x for x in SAMPLE_COLUMNS if any(s.get(x) for s in d['samples'])])
     exports(out,ms,ps,ds)
+    (out/'admin/record-index.json').write_text(json.dumps({'members':[{k:m.get(k,'') for k in ('id','name','name_zh','email')} for m in ms], 'publications':[{k:p.get(k,'') for k in ('id','doi','title')} for p in ps]},ensure_ascii=False),encoding='utf8')
     print(f'{out}: {len(ms)} members, {len(ps)} publications, {len(ds)} datasets, {sum(len(d["samples"]) for d in ds)} sample runs, {sum(len(p["dataset_links"]) for p in ps)} links')
 
 def main():
