@@ -116,10 +116,7 @@ collections:
     widget: image
     required: true
     choose_url: false
-    hint: 必须上传获准公开的 JPG、PNG 或 WebP；可用上方照片工具自动生成安全文件名。
-    pattern:
-    - ^/?assets/(?:images|uploads)/.+\.(?:[Jj][Pp][Ee]?[Gg]|[Pp][Nn][Gg]|[Ww][Ee][Bb][Pp])$
-    - 请选择 assets/images 或 assets/uploads 中的 JPG、PNG、WebP 照片。
+    hint: 直接从本地上传或从媒体库选择获准公开的 JPG、JPEG、PNG 或 WebP 照片。系统自动保存路径；发布前检查文件是否存在及格式是否正确。
   - name: research_interests
     label: Research Interests（研究方向）
     widget: list
