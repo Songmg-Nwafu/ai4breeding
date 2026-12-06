@@ -1,0 +1,42 @@
+id: pub-d36d1af7-6d45-4544-9eca-19a5e8091ecd
+doi: 10.1093/gpbjnl/qzag053
+title: >-
+  Decoding RNA
+                      N
+                      6-Methyladenosine Methylome of Wheat Using Machine Learning and Nanopore Direct RNA Sequencing
+authors: Minggui Song; Jing Yang; Songyu Liu; Yuhang Ma; Tingrui Shi; Shang Xie;
+  Jingjing Zhai; Zenglin Li; Chuang Ma
+journal: Genomics, Proteomics & Bioinformatics
+year: 2026
+pages: qzag053
+status: published
+member_ids:
+  - member-60bcaf06-f8bf-45c0-a2c6-c278d15e8ff6
+  - member-e8d947f1-44b9-4812-abae-fd1c0a0b4fd2
+  - member-f254a7a7-8c9e-4076-9d56-76a4ae3d3652
+  - member-86f95ba1-6630-4998-b080-45b03272b3fd
+dataset_links: []
+code_url: https://github.com/cma2015/CatMOD
+pdf_url: https://academic.oup.com/gpb/advance-article/doi/10.1093/gpbjnl/qzag053/8723250
+abstract: Nanopore direct RNA sequencing (DRS) enables transcriptome-wide
+  detection of *N6*-methyladenosine (m6A), a pivotal RNA modification that
+  regulates plant growth, development, and stress responses, at single-base
+  resolution. However, existing Nanopore DRS-based m6A detection tools are often
+  trained on ionic current signals from synthetic RNAs or model species, which
+  limits their applicability to species with complex or polyploid genomes. Here,
+  we present CatMOD, an ensemble machine learning framework for accurate m6A
+  detection in plant DRS data that integrates complementary ionic current signal
+  and non-signal features. CatMOD incorporates an evidence-based positive
+  sampling strategy to improve generalizability across diverse plant species.
+  Applied to Nanopore DRS data from seedlings of allohexaploid wheat (*Triticum
+  aestivum* L.), CatMOD generated the first genome-wide, single-base resolution
+  m6A atlas for this species. The atlas revealed variation in the number of
+  predicted m6A sites among A, B, and D subgenomes within 1:1:1 homoeologous
+  triads. Furthermore, subgenome-balanced m6A patterns were potentially
+  associated with tissue-dependent expression plasticity of these triads. This
+  study provides the first single-base resolution m6A atlas for wheat and
+  establishes a scalable Nanopore DRS-based computational framework for
+  epitranscriptome analysis in wheat and other polyploid species.
+abstract_kind: authorized
+featured: false
+visible: true
