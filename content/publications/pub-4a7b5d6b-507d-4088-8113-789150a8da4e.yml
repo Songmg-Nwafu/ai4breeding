@@ -1,0 +1,26 @@
+id: pub-4a7b5d6b-507d-4088-8113-789150a8da4e
+doi: 10.1016/j.jgg.2025.12.010
+title: m6A-RegBase enables regulatory investigation of m6A RNA modification in plants
+authors: Beilei Lei; Pengjun Ding; Minggui Song; Yuhang Ma; Tingrui Shi; Wen
+  Sun; Jing Yang; Chengchao Jia; Chujun Zhang; Mengmeng Yuan; Zenglin Li; Chuang
+  Ma
+journal: Journal of Genetics and Genomics
+year: 2026
+volume: "53"
+issue: "5"
+pages: 954-957
+status: published
+member_ids:
+  - member-98b23dd4-654b-473e-ab3f-c0fc0969abdc
+  - member-0cd3b34b-abd7-4db4-8b89-f9550b35b454
+  - member-60bcaf06-f8bf-45c0-a2c6-c278d15e8ff6
+  - member-5cf259cb-0762-4362-bc15-5e183e7b2062
+  - member-86f95ba1-6630-4998-b080-45b03272b3fd
+dataset_links: []
+abstract: >-
+  
+
+  **m6A‑RegBase is a newly developed, plant‑specific database and interactive tool that integrates m6A writer, eraser, and reader factors with their upstream regulators and downstream target genes, enabling systematic regulatory network analysis of N6‑methyladenosine (m6A) RNA modifications**
+abstract_kind: summary
+featured: false
+visible: true
