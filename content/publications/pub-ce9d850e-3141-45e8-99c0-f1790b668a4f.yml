@@ -1,0 +1,42 @@
+id: pub-ce9d850e-3141-45e8-99c0-f1790b668a4f
+doi: 10.1002/advs.202503135
+title: "deepTFBS: Improving within‐ and Cross‐Species Prediction of
+  Transcription Factor Binding Using Deep Multi‐Task and Transfer Learning"
+authors: Jingjing Zhai; Yuzhou Zhang; Chujun Zhang; Xiaotong Yin; Minggui Song;
+  Chenglong Tang; Pengjun Ding; Zenglin Li; Chuang Ma
+journal: Advanced Science
+year: 2025
+volume: "12"
+issue: "30"
+pages: e03135
+status: published
+member_ids:
+  - member-1e85028d-9c4a-4bac-b61b-ac22e0ee2697
+  - member-86f95ba1-6630-4998-b080-45b03272b3fd
+dataset_links: []
+code_url: https://github.com/cma2015/deepTFBS
+pdf_url: https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202503135
+abstract: The precise prediction of transcription factor binding sites (TFBSs)
+  is crucial in understanding gene regulation. In this study, deepTFBS, a
+  comprehensive deep learning (DL) framework that builds a robust DNA language
+  model of TF binding grammar for accurately predicting TFBSs within and across
+  plant species is presented. Taking advantages of multi-task DL and transfer
+  learning, deepTFBS is capable of leveraging the knowledge learned from
+  large-scale TF binding profiles to enhance the prediction of TFBSs under
+  small-sample training and cross-species prediction tasks. When tested using
+  available information on 359 *Arabidopsis* TFs, deepTFBS outperformed
+  previously described prediction strategies, including position weight matrix,
+  deepSEA and DanQ, with a 244.49%, 49.15%, and 23.32% improvement of the area
+  under the precision-recall curve (PRAUC), respectively. Further cross-species
+  prediction of TFBS in wheat showed that deepTFBS yielded a significant PRAUC
+  improvement of 30.6% over these three baseline models. deepTFBS can also
+  utilize information from gene conservation and binding motifs, enabling
+  efficient TFBS prediction in species where experimental data availability is
+  limited. A case study, focusing on the *WUSCHEL* (*WUS*) transcription factor,
+  illustrated the potential use of deepTFBS in cross-species applications, in
+  our example between *Arabidopsis* and wheat. deepTFBS is publically available
+  at <https://github.com/cma2015/deepTFBS>.
+abstract_kind: authorized
+abstract_source: https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202503135
+featured: false
+visible: true
