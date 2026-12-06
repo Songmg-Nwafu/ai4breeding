@@ -1,31 +1,36 @@
 id: PUB-005
-title: Evolutionary Implications of the RNA N6-Methyladenosine Methylome in Plants
-year: 2022
-journal: Molecular Biology and Evolution
 doi: 10.1093/molbev/msab299
+title: Evolutionary Implications of the RNA N6-Methyladenosine Methylome in Plants
 authors: Zhenyan Miao; Ting Zhang; Bin Xie; Yuhong Qi; Chuang Ma
-member_ids: []
-species:
-- Multiple species
-tags: []
-status: published
-visible: true
-featured: false
-dataset_links:
-- dataset_id: Multi-M6A-001
-  relationship: Original
-  sample_subset: ''
-  notes: ''
-code_url: ''
-summary: ''
-volume: '39'
-issue: '1'
+journal: Molecular Biology and Evolution
+year: 2022
+volume: "39"
+issue: "1"
 pages: msab299
-abstract: A comparative analysis of RNA m6A landscapes across 13 plant species investigates
-  how methylation changes over evolutionary time. Ancient orthologs tend to retain
-  methylation more consistently, while variation among duplicated genes is associated
-  with sequence divergence and differences in expression and translational efficiency.
-  The study examines contributions from whole-genome and local duplications and provides
-  a multi-species resource for studying the evolution of RNA regulation.
+status: published
+member_ids:
+  - member-e582ef09-e80c-4141-ad6a-182b07fd0344
+  - member-0e8cd41a-7ef3-4374-9c95-cc64b0ab0855
+  - member-44cf4942-147e-43f0-96e3-32704cdc25d8
+  - member-86f95ba1-6630-4998-b080-45b03272b3fd
+species:
+  - Multiple species
+tags: []
+dataset_links:
+  - dataset_id: Multi-M6A-001
+    relationship: Original
+    sample_subset: ""
+    notes: ""
+code_url: ""
+abstract: A comparative analysis of RNA m6A landscapes across 13 plant species
+  investigates how methylation changes over evolutionary time. Ancient orthologs
+  tend to retain methylation more consistently, while variation among duplicated
+  genes is associated with sequence divergence and differences in expression and
+  translational efficiency. The study examines contributions from whole-genome
+  and local duplications and provides a multi-species resource for studying the
+  evolution of RNA regulation.
 abstract_kind: summary
 abstract_source: https://pubmed.ncbi.nlm.nih.gov/34633447/
+summary: ""
+featured: false
+visible: true
